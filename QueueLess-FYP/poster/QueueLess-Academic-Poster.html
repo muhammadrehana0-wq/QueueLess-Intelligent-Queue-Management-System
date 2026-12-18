@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueueLess — Level 6 Computing Academic Project Poster (A3 Landscape)</title>
+  <link rel="stylesheet" href="poster.css" />
+</head>
+<body>
+  <!-- Screen-Only Preview & Print Toolbar (Hidden automatically when printing) -->
+  <div class="screen-toolbar no-print" role="region" aria-label="Poster preview and print controls">
+    <div class="toolbar-info">
+      <span class="toolbar-badge">A3 Landscape (420mm × 297mm)</span>
+      <span>QueueLess Academic Poster • Use <strong>Print / Save A3 PDF</strong> with Background Graphics enabled and Margins set to None.</span>
+    </div>
+    <div class="toolbar-actions">
+      <button id="toggleFitBtn" type="button" class="toolbar-btn">Fit to Window</button>
+      <button id="printPosterBtn" type="button" class="toolbar-btn primary">Print / Save as A3 PDF</button>
+    </div>
+  </div>
+
+  <main class="poster-viewport">
+    <article id="posterSheet" class="poster-sheet fit-screen" aria-label="QueueLess Academic Project Poster">
+
+      <!-- ================================================================
+           HEADER MASTHEAD
+           ================================================================ -->
+      <header class="poster-header">
+        <div class="header-main">
+          <div class="header-tags">
+            <span class="brand-chip">QL · Level 6 Computing Final Year Project</span>
+            <span class="status-chip">Prototype &amp; System Design Stage</span>
+          </div>
+          <h1 class="poster-title">
+            QueueLess – An Intelligent Queue Management and Waiting-Time Prediction System for University Student Services
+          </h1>
+          <p class="poster-subtitle">
+            Remote Digital Queuing, Fair Missed-Token Recovery, Atomic Counter Orchestration &amp; Proposed ML Waiting-Time Estimation
+          </p>
+        </div>
+
+        <aside class="header-meta-card" aria-label="Student and Academic Project Metadata">
+          <div class="meta-row">
+            <span class="meta-label">Student ID</span>
+            <span class="meta-value"><span class="meta-placeholder">[Insert Student ID]</span></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Supervisor</span>
+            <span class="meta-value"><span class="meta-placeholder">[Insert Supervisor Name]</span></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Programme</span>
+            <span class="meta-value">BSc (Hons) Computing · Level 6</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">System Status</span>
+            <span class="meta-value">UI Prototype (ML Untrained · No Live SIS)</span>
+          </div>
+        </aside>
+      </header>
+
+      <!-- ================================================================
+           EXPLICIT PROTOTYPE & SCOPE INTEGRITY BANNER
+           ================================================================ -->
+      <div class="prototype-strip" role="note" aria-label="Prototype scope declaration">
+        <div class="prototype-strip-main">
+          <span class="strip-pill">Prototype Notice</span>
+          <span>
+            <strong>Interactive Frontend UI Prototype &amp; Proposed Architecture:</strong>
+            Currently demonstrates 6 HTML/CSS/JS screens using simulated sample data and a deterministic heuristic.
+            The React/Node/MySQL backend, Socket.IO server, and Scikit-learn ML model are <strong>proposed designs (ML not yet trained)</strong>; live university integration is excluded.
+          </span>
+        </div>
+        <span class="strip-tag-right">Academic Year 2026</span>
+      </div>
+
+      <!-- ================================================================
+           THREE-COLUMN ACADEMIC CONTENT GRID
+           ================================================================ -->
+      <div class="poster-columns">
+
+        <!-- ..............................................................
+             COLUMN 1: BACKGROUND, PROBLEM, AIM & OBJECTIVES
+             .............................................................. -->
+        <section class="poster-col" aria-label="Research Context and Objectives">
+
+          <section class="panel">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">01</span>
+                <h2 class="section-title">Project Background</h2>
+              </div>
+              <span class="section-badge">Domain Context</span>
+            </div>
+            <p>
+              University student service centres coordinate high-demand advisory desks including
+              <strong>Fee Department</strong>, <strong>Admissions</strong>, <strong>Student Affairs</strong>, and
+              <strong>IT Help Desk</strong>. Demand spikes sharply during enrolment, module registration, assessments, and fee deadlines.
+            </p>
+            <ul class="compact-list">
+              <li><strong>Physical Presence Trap:</strong> Traditional paper dispensers and manual queues force students to wait inside crowded lobbies to monitor announcements.</li>
+              <li><strong>Static Estimation Failure:</strong> Basic counters lack adaptive waiting-time estimates accounting for active desks, time-of-day surges, and recent throughput.</li>
+              <li><strong>Rigid Penalty &amp; Blind Operations:</strong> Brief absence often voids tickets completely, while managers lack timestamped wait/service logs for staffing decisions.</li>
+            </ul>
+          </section>
+
+          <section class="panel panel-beige">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">02</span>
+                <h2 class="section-title">Problem Statement</h2>
+              </div>
+              <span class="section-badge">Identified Gap</span>
+            </div>
+            <blockquote class="lead-quote">
+              University student service centres lack an accessible, unified digital queuing platform supporting remote virtual check-in,
+              adaptive Machine Learning waiting-time prediction, fair missed-token recovery, and granular queue analytics. Consequently,
+              students face lobby congestion and schedule uncertainty while staff lack operational visibility to manage service throughput.
+            </blockquote>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">03</span>
+                <h2 class="section-title">Project Aim</h2>
+              </div>
+              <span class="section-badge">Overarching Goal</span>
+            </div>
+            <div class="aim-box">
+              To design, implement, and critically evaluate <strong>QueueLess</strong>—a secure, web-based intelligent queue management
+              and waiting-time prediction prototype for university student services enabling remote digital queuing, fair missed-token
+              recovery, streamlined counter workflows, and data-driven analytics.
+            </div>
+          </section>
+
+          <section class="panel grow">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">04</span>
+                <h2 class="section-title">Project Objectives</h2>
+              </div>
+              <span class="section-badge">OBJ-01 – OBJ-07</span>
+            </div>
+            <div class="obj-list">
+              <div class="obj-item">
+                <span class="obj-id">OBJ-01</span>
+                <span>Conduct domain &amp; requirements engineering documenting functional (<code>FR01–FR10</code>) and non-functional (<code>NFR01–NFR07</code>) specifications.</span>
+              </div>
+              <div class="obj-item">
+                <span class="obj-id">OBJ-02</span>
+                <span>Design a modular 4-tier architecture, 3NF relational ERD, and accessible UI/UX flows for Student and Staff portals.</span>
+              </div>
+              <div class="obj-item">
+                <span class="obj-id">OBJ-03</span>
+                <span>Implement core queuing workflows: role authentication, department discovery, unique token issuance, live tracking, and atomic counter calls.</span>
+              </div>
+              <div class="obj-item">
+                <span class="obj-id">OBJ-04</span>
+                <span>Implement event-driven turn alerts and a bounded missed-token grace-window recovery mechanism balancing fairness and throughput.</span>
+              </div>
+              <div class="obj-item">
+                <span class="obj-id">OBJ-05</span>
+                <span>Train &amp; evaluate a Scikit-learn regression model on ethically simulated queue logs, benchmarked against a rolling-average heuristic <span class="inline-note">(Planned / Not Yet Trained)</span>.</span>
+              </div>
+              <div class="obj-item">
+                <span class="obj-id">OBJ-06</span>
+                <span>Deliver an administrative analytics view tracking service KPIs, arrival trends, missed rates, and prediction error snapshots.</span>
+              </div>
+              <div class="obj-item">
+                <span class="obj-id">OBJ-07</span>
+                <span>Verify concurrency safety, RBAC isolation, WCAG 2.1 AA accessibility, and critical academic evaluation prior to submission.</span>
+              </div>
+            </div>
+          </section>
+
+        </section>
+
+        <!-- ..............................................................
+             COLUMN 2: PROPOSED SOLUTION, KEY FEATURES, ARCHITECTURE & PROTOTYPE
+             .............................................................. -->
+        <section class="poster-col" aria-label="Proposed Solution and System Architecture">
+
+          <section class="panel">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">05</span>
+                <h2 class="section-title">Proposed Solution &amp; Key Features</h2>
+              </div>
+              <span class="section-badge">FR01–FR10 Blueprint</span>
+            </div>
+            <p>
+              <strong>QueueLess</strong> replaces physical waiting lines with a browser-based virtual queue engine combining remote token
+              self-service, atomic counter allocation, graceful ML prediction, and audit-ready historical telemetry.
+            </p>
+            <div class="features-grid">
+              <div class="feature-card">
+                <div class="feature-title"><span>Remote Digital Tokens</span><span class="fr-tag">FR01–03</span></div>
+                <p>Role-scoped onboarding, live department availability (<code>Open/Paused/Closed</code>), and duplicate-safe token generation (e.g., <code>FEE-014</code>).</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-title"><span>Live Tracking &amp; Alerts</span><span class="fr-tag">FR04 · 06</span></div>
+                <p>Automatic queue position updates via Socket.IO rooms (<code>dept:&lt;id&gt;</code>, <code>user:&lt;id&gt;</code>) with approaching-turn and counter-call alerts.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-title"><span>ML Wait + Fallback</span><span class="fr-tag">FR05</span></div>
+                <p>Proposed Scikit-learn regression using queue depth, open counters &amp; time features, paired with a deterministic rolling-average fallback.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-title"><span>Missed-Token Recovery</span><span class="fr-tag">FR07</span></div>
+                <p>Configurable grace countdown allowing one-click <code>Reinstated</code> re-entry within policy limits instead of losing queue progress.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-title"><span>Atomic Admin Console</span><span class="fr-tag">FR08–09</span></div>
+                <p>Single-click <code>Call Next Token</code> backed by InnoDB row locking (<code>SELECT FOR UPDATE</code>) to prevent double-assignments across counters.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-title"><span>Analytics &amp; Audit Logs</span><span class="fr-tag">FR10</span></div>
+                <p>Student visit history plus immutable <code>Queue_History</code> environmental snapshots for wait-time KPIs, CSV export, and ML error auditing.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel grow">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">06</span>
+                <h2 class="section-title">Proposed Four-Tier System Architecture</h2>
+              </div>
+              <span class="section-badge">Decoupled Design</span>
+            </div>
+
+            <div class="arch-figure">
+              <svg class="arch-svg" viewBox="0 0 700 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-tier system architecture diagram showing Presentation, Application and Real-Time, Persistence, and Proposed Predictive Analytics tiers">
+                <defs>
+                  <marker id="arrowBlack" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111" />
+                  </marker>
+                  <marker id="arrowBronze" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7a5a2f" />
+                  </marker>
+                </defs>
+
+                <!-- Tier 1: Presentation Tier -->
+                <rect x="6" y="8" width="166" height="210" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6" />
+                <rect x="6" y="8" width="166" height="28" rx="8" fill="#111111" />
+                <rect x="6" y="26" width="166" height="10" fill="#111111" />
+                <text x="89" y="21" text-anchor="middle" fill="#d6c3a5" font-size="8.2" font-weight="800" font-family="Segoe UI, sans-serif">TIER 1 · PRESENTATION</text>
+                <text x="89" y="32" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="600" font-family="Segoe UI, sans-serif">React.js SPA (Planned) / UI Prototype</text>
+
+                <rect x="16" y="46" width="146" height="70" rx="6" fill="#f7f2ea" stroke="#c2aa84" stroke-width="1.2" />
+                <text x="89" y="61" text-anchor="middle" fill="#111111" font-size="8.5" font-weight="800" font-family="Segoe UI, sans-serif">Student Web Portal</text>
+                <text x="89" y="74" text-anchor="middle" fill="#4f483f" font-size="7" font-family="Segoe UI, sans-serif">• Auth &amp; Department Discovery</text>
+                <text x="89" y="86" text-anchor="middle" fill="#4f483f" font-size="7" font-family="Segoe UI, sans-serif">• Digital Token &amp; Live Tracker</text>
+                <text x="89" y="98" text-anchor="middle" fill="#4f483f" font-size="7" font-family="Segoe UI, sans-serif">• Alerts &amp; Grace Recovery</text>
+                <text x="89" y="109" text-anchor="middle" fill="#7a5a2f" font-size="6.6" font-weight="700" font-family="Consolas, monospace">WCAG 2.1 AA · aria-live</text>
+
+                <rect x="16" y="126" width="146" height="66" rx="6" fill="#1e1c19" stroke="#111111" stroke-width="1.2" />
+                <text x="89" y="142" text-anchor="middle" fill="#d6c3a5" font-size="8.5" font-weight="800" font-family="Segoe UI, sans-serif">Admin / Staff Dashboard</text>
+                <text x="89" y="155" text-anchor="middle" fill="#f7f2ea" font-size="7" font-family="Segoe UI, sans-serif">• Call Next Token Controls</text>
+                <text x="89" y="167" text-anchor="middle" fill="#f7f2ea" font-size="7" font-family="Segoe UI, sans-serif">• Counter &amp; Dept Status Mgmt</text>
+                <text x="89" y="179" text-anchor="middle" fill="#f7f2ea" font-size="7" font-family="Segoe UI, sans-serif">• KPIs &amp; Historical Statistics</text>
+
+                <rect x="16" y="198" width="146" height="14" rx="4" fill="#ebe2d3" />
+                <text x="89" y="207.5" text-anchor="middle" fill="#111111" font-size="6.7" font-weight="700" font-family="Segoe UI, sans-serif">6 HTML/CSS/JS Prototype Views Built</text>
+
+                <!-- Tier 2: Application & Real-Time Tier -->
+                <rect x="226" y="8" width="248" height="136" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6" />
+                <rect x="226" y="8" width="248" height="28" rx="8" fill="#111111" />
+                <rect x="226" y="26" width="248" height="10" fill="#111111" />
+                <text x="350" y="21" text-anchor="middle" fill="#d6c3a5" font-size="8.2" font-weight="800" font-family="Segoe UI, sans-serif">TIER 2 · APPLICATION &amp; REAL-TIME</text>
+                <text x="350" y="32" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="600" font-family="Segoe UI, sans-serif">Node.js · Express.js · Socket.IO (Proposed)</text>
+
+                <rect x="236" y="44" width="110" height="42" rx="5" fill="#f7f2ea" stroke="#cfc1ab" stroke-width="1" />
+                <text x="291" y="57" text-anchor="middle" fill="#111111" font-size="7.8" font-weight="800" font-family="Segoe UI, sans-serif">REST API &amp; Auth</text>
+                <text x="291" y="69" text-anchor="middle" fill="#4f483f" font-size="6.7" font-family="Segoe UI, sans-serif">JWT + RBAC Middleware</text>
+                <text x="291" y="79" text-anchor="middle" fill="#7a5a2f" font-size="6.5" font-family="Consolas, monospace">/api/tokens · /counters</text>
+
+                <rect x="354" y="44" width="110" height="42" rx="5" fill="#1e1c19" stroke="#111111" stroke-width="1" />
+                <text x="409" y="57" text-anchor="middle" fill="#d6c3a5" font-size="7.8" font-weight="800" font-family="Segoe UI, sans-serif">Socket.IO Server</text>
+                <text x="409" y="69" text-anchor="middle" fill="#f7f2ea" font-size="6.7" font-family="Segoe UI, sans-serif">Live Room Broadcasts</text>
+                <text x="409" y="79" text-anchor="middle" fill="#d6c3a5" font-size="6.5" font-family="Consolas, monospace">dept:&lt;id&gt; · user:&lt;id&gt;</text>
+
+                <rect x="236" y="93" width="110" height="43" rx="5" fill="#ebe2d3" stroke="#c2aa84" stroke-width="1" />
+                <text x="291" y="106" text-anchor="middle" fill="#111111" font-size="7.8" font-weight="800" font-family="Segoe UI, sans-serif">Queue Engine</text>
+                <text x="291" y="118" text-anchor="middle" fill="#4f483f" font-size="6.7" font-family="Segoe UI, sans-serif">Token Lifecycle &amp; Grace</text>
+                <text x="291" y="129" text-anchor="middle" fill="#4f483f" font-size="6.7" font-family="Segoe UI, sans-serif">Recovery Rules</text>
+
+                <rect x="354" y="93" width="110" height="43" rx="5" fill="#f7f2ea" stroke="#7a5a2f" stroke-width="1" stroke-dasharray="3 2" />
+                <text x="409" y="106" text-anchor="middle" fill="#111111" font-size="7.6" font-weight="800" font-family="Segoe UI, sans-serif">Fallback Estimator</text>
+                <text x="409" y="118" text-anchor="middle" fill="#4f483f" font-size="6.7" font-family="Segoe UI, sans-serif">Rolling-Avg Heuristic</text>
+                <text x="409" y="129" text-anchor="middle" fill="#7a5a2f" font-size="6.4" font-weight="700" font-family="Segoe UI, sans-serif">If ML Offline / Cold-Start</text>
+
+                <!-- Tier 3: Persistence Tier -->
+                <rect x="226" y="160" width="248" height="58" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6" />
+                <rect x="226" y="160" width="248" height="21" rx="8" fill="#2c2823" />
+                <rect x="226" y="172" width="248" height="9" fill="#2c2823" />
+                <text x="350" y="174" text-anchor="middle" fill="#d6c3a5" font-size="8" font-weight="800" font-family="Segoe UI, sans-serif">TIER 3 · PERSISTENCE — MySQL InnoDB (Proposed)</text>
+                <text x="350" y="193" text-anchor="middle" fill="#111111" font-size="7.3" font-weight="700" font-family="Consolas, monospace">Users · Departments · Counters · Tokens · Queue_History</text>
+                <text x="350" y="207" text-anchor="middle" fill="#4f483f" font-size="6.9" font-family="Segoe UI, sans-serif">3NF Schema · ACID Transactions · Row Locking (SELECT FOR UPDATE)</text>
+
+                <!-- Tier 4: Predictive Analytics Tier -->
+                <rect x="528" y="8" width="166" height="210" rx="8" fill="#1e1c19" stroke="#111111" stroke-width="1.6" />
+                <rect x="528" y="8" width="166" height="28" rx="8" fill="#d6c3a5" />
+                <rect x="528" y="26" width="166" height="10" fill="#d6c3a5" />
+                <text x="611" y="21" text-anchor="middle" fill="#111111" font-size="8" font-weight="800" font-family="Segoe UI, sans-serif">TIER 4 · ML ANALYTICS</text>
+                <text x="611" y="32" text-anchor="middle" fill="#2c2823" font-size="7.1" font-weight="700" font-family="Segoe UI, sans-serif">Python &amp; Scikit-learn (Proposed)</text>
+
+                <rect x="540" y="44" width="142" height="19" rx="4" fill="#111111" stroke="#d6c3a5" stroke-width="0.9" stroke-dasharray="3 2" />
+                <text x="611" y="56.5" text-anchor="middle" fill="#d6c3a5" font-size="7" font-weight="800" font-family="Segoe UI, sans-serif">STATUS: MODEL NOT YET TRAINED</text>
+
+                <rect x="540" y="72" width="142" height="44" rx="5" fill="#ffffff" />
+                <text x="611" y="86" text-anchor="middle" fill="#111111" font-size="8" font-weight="800" font-family="Segoe UI, sans-serif">Prediction Microservice</text>
+                <text x="611" y="98" text-anchor="middle" fill="#7a5a2f" font-size="7" font-weight="700" font-family="Consolas, monospace">POST /predict (&lt;= 1s timeout)</text>
+                <text x="611" y="109" text-anchor="middle" fill="#4f483f" font-size="6.7" font-family="Segoe UI, sans-serif">Returns predicted_wait_mins</text>
+
+                <rect x="540" y="124" width="142" height="50" rx="5" fill="#2c2823" stroke="#d6c3a5" stroke-width="0.8" />
+                <text x="611" y="138" text-anchor="middle" fill="#d6c3a5" font-size="7.7" font-weight="800" font-family="Segoe UI, sans-serif">Candidate Regressors</text>
+                <text x="611" y="150" text-anchor="middle" fill="#f7f2ea" font-size="6.8" font-family="Segoe UI, sans-serif">Ridge/Linear Baseline vs.</text>
+                <text x="611" y="161" text-anchor="middle" fill="#f7f2ea" font-size="6.8" font-family="Segoe UI, sans-serif">Random Forest / GBR (Phase 4)</text>
+
+                <rect x="540" y="182" width="142" height="28" rx="4" fill="#ebe2d3" />
+                <text x="611" y="194" text-anchor="middle" fill="#111111" font-size="6.6" font-weight="700" font-family="Segoe UI, sans-serif">Features: queue_len, counters,</text>
+                <text x="611" y="204" text-anchor="middle" fill="#4f483f" font-size="6.6" font-family="Segoe UI, sans-serif">hour, day, rolling_service_rate</text>
+
+                <!-- Connectors -->
+                <!-- Tier 1 <-> Tier 2 REST -->
+                <line x1="172" y1="62" x2="224" y2="62" stroke="#111111" stroke-width="1.5" marker-end="url(#arrowBlack)" />
+                <text x="198" y="56" text-anchor="middle" fill="#111111" font-size="6.4" font-weight="700" font-family="Segoe UI, sans-serif">REST</text>
+
+                <!-- Tier 1 <-> Tier 2 Socket.IO -->
+                <line x1="174" y1="106" x2="224" y2="106" stroke="#7a5a2f" stroke-width="1.5" marker-start="url(#arrowBronze)" marker-end="url(#arrowBronze)" />
+                <text x="199" y="99" text-anchor="middle" fill="#7a5a2f" font-size="6.3" font-weight="800" font-family="Segoe UI, sans-serif">Socket.IO</text>
+                <text x="199" y="116" text-anchor="middle" fill="#7a5a2f" font-size="6" font-family="Segoe UI, sans-serif">Live Push</text>
+
+                <!-- Tier 2 <-> Tier 3 MySQL -->
+                <line x1="350" y1="145" x2="350" y2="158" stroke="#111111" stroke-width="1.6" marker-start="url(#arrowBlack)" marker-end="url(#arrowBlack)" />
+
+                <!-- Tier 2 <-> Tier 4 ML -->
+                <line x1="474" y1="90" x2="526" y2="90" stroke="#111111" stroke-width="1.5" marker-start="url(#arrowBlack)" marker-end="url(#arrowBlack)" />
+                <text x="500" y="83" text-anchor="middle" fill="#111111" font-size="6.4" font-weight="700" font-family="Segoe UI, sans-serif">/predict</text>
+
+                <!-- Fallback indicator -->
+                <line x1="526" y1="120" x2="476" y2="120" stroke="#7a5a2f" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arrowBronze)" />
+                <text x="501" y="131" text-anchor="middle" fill="#7a5a2f" font-size="6.1" font-weight="700" font-family="Segoe UI, sans-serif">Fallback</text>
+              </svg>
+              <div class="figure-caption">
+                <strong>Architecture Note:</strong> Presentation, queue orchestration, relational persistence, and Python ML inference are decoupled so core queue operations remain fault-tolerant if the prediction service times out or during cold-start.
+              </div>
+            </div>
+          </section>
+
+          <section class="panel panel-beige">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">07</span>
+                <h2 class="section-title">Existing UI Prototype Coverage</h2>
+              </div>
+              <span class="section-badge">6 Interactive Screens Built</span>
+            </div>
+            <div class="screens-grid">
+              <div class="screen-card">
+                <div class="screen-header"><span class="screen-name">1. Login / Register</span><span class="screen-file">index.html</span></div>
+                <div class="screen-desc">Simulated Student &amp; Admin sign-in, registration tabs, and quick demo role switching.</div>
+              </div>
+              <div class="screen-card">
+                <div class="screen-header"><span class="screen-name">2. Student Dashboard</span><span class="screen-file">student-dashboard.html</span></div>
+                <div class="screen-desc">Active token card, sample alert feed, 4-department snapshot, and past visit history.</div>
+              </div>
+              <div class="screen-card">
+                <div class="screen-header"><span class="screen-name">3. Departments</span><span class="screen-file">departments.html</span></div>
+                <div class="screen-desc">Live sample queue counts, active counters, and heuristic wait estimates per department.</div>
+              </div>
+              <div class="screen-card">
+                <div class="screen-header"><span class="screen-name">4. Digital Token</span><span class="screen-file">token.html</span></div>
+                <div class="screen-desc">Virtual ticket card displaying token code, timestamp, status badge, and cancellation option.</div>
+              </div>
+              <div class="screen-card">
+                <div class="screen-header"><span class="screen-name">5. Live Tracking</span><span class="screen-file">live-tracking.html</span></div>
+                <div class="screen-desc">Currently serving token, people ahead, countdown recovery trigger, and lifecycle progress.</div>
+              </div>
+              <div class="screen-card">
+                <div class="screen-header"><span class="screen-name">6. Admin Dashboard</span><span class="screen-file">admin-dashboard.html</span></div>
+                <div class="screen-desc">Department filter, <code>Call Next Token</code>, status controls, and sample throughput bars.</div>
+              </div>
+            </div>
+            <div class="dept-pills">
+              <span style="font-size:6.9pt;font-weight:800;color:var(--ink-black);">Simulated Hubs:</span>
+              <span class="dept-pill"><code>FEE</code> Fee Department</span>
+              <span class="dept-pill"><code>ADM</code> Admissions</span>
+              <span class="dept-pill"><code>AFF</code> Student Affairs</span>
+              <span class="dept-pill"><code>ITD</code> IT Help Desk</span>
+            </div>
+          </section>
+
+        </section>
+
+        <!-- ..............................................................
+             COLUMN 3: TECH STACK, TOKEN FLOW, SCOPE & EXPECTED OUTCOMES
+             .............................................................. -->
+        <section class="poster-col" aria-label="Technology Stack, Lifecycle Flow and Expected Outcomes">
+
+          <section class="panel">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">08</span>
+                <h2 class="section-title">Technology Stack</h2>
+              </div>
+              <span class="section-badge">Prototype vs. Target</span>
+            </div>
+            <table class="stack-table">
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Technologies</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="layer-name">UI Prototype</td>
+                  <td>HTML5, CSS3 (Black &amp; Beige Theme), Vanilla JS, <code>localStorage</code></td>
+                  <td><span class="state-pill state-built">Built</span></td>
+                </tr>
+                <tr>
+                  <td class="layer-name">Target Frontend</td>
+                  <td>React.js SPA, Socket.IO Client, Semantic WCAG 2.1 AA ARIA</td>
+                  <td><span class="state-pill state-planned">Designed</span></td>
+                </tr>
+                <tr>
+                  <td class="layer-name">Backend API</td>
+                  <td>Node.js, Express.js REST, Socket.IO, JWT + RBAC, <code>bcrypt</code></td>
+                  <td><span class="state-pill state-planned">Designed</span></td>
+                </tr>
+                <tr>
+                  <td class="layer-name">Database</td>
+                  <td>MySQL (InnoDB 3NF, 5 Tables, <code>SELECT FOR UPDATE</code>)</td>
+                  <td><span class="state-pill state-planned">Designed</span></td>
+                </tr>
+                <tr>
+                  <td class="layer-name">ML Prediction</td>
+                  <td>Python 3.10+, <code>pandas</code>, <code>numpy</code>, <code>scikit-learn</code> + Fallback</td>
+                  <td><span class="state-pill state-untrained">Untrained</span></td>
+                </tr>
+                <tr>
+                  <td class="layer-name">QA &amp; Tooling</td>
+                  <td>Git/GitHub, Mermaid Specs, <code>Jest</code> / <code>pytest</code>, Lighthouse</td>
+                  <td><span class="state-pill state-planned">Planned</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">09</span>
+                <h2 class="section-title">Token &amp; Recovery State Flow</h2>
+              </div>
+              <span class="section-badge">8-State Lifecycle</span>
+            </div>
+            <svg class="flow-svg" viewBox="0 0 436 98" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Token state transitions including Waiting, Called, Serving, Completed, Cancelled, Missed, Reinstated, and Expired">
+              <defs>
+                <marker id="fArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111" />
+                </marker>
+                <marker id="fArrowBrown" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7a5a2f" />
+                </marker>
+              </defs>
+
+              <!-- Main Happy Path -->
+              <rect x="6" y="8" width="76" height="23" rx="5" fill="#ebe2d3" stroke="#111111" stroke-width="1.2" />
+              <text x="44" y="22.5" text-anchor="middle" fill="#111111" font-size="8.2" font-weight="800" font-family="Segoe UI, sans-serif">Waiting</text>
+
+              <line x1="82" y1="19.5" x2="108" y2="19.5" stroke="#111111" stroke-width="1.4" marker-end="url(#fArrow)" />
+
+              <rect x="110" y="8" width="76" height="23" rx="5" fill="#111111" />
+              <text x="148" y="22.5" text-anchor="middle" fill="#d6c3a5" font-size="8.2" font-weight="800" font-family="Segoe UI, sans-serif">Called</text>
+
+              <line x1="186" y1="19.5" x2="212" y2="19.5" stroke="#111111" stroke-width="1.4" marker-end="url(#fArrow)" />
+
+              <rect x="214" y="8" width="76" height="23" rx="5" fill="#d6c3a5" stroke="#111111" stroke-width="1.2" />
+              <text x="252" y="22.5" text-anchor="middle" fill="#111111" font-size="8.2" font-weight="800" font-family="Segoe UI, sans-serif">Serving</text>
+
+              <line x1="290" y1="19.5" x2="316" y2="19.5" stroke="#111111" stroke-width="1.4" marker-end="url(#fArrow)" />
+
+              <rect x="318" y="8" width="110" height="23" rx="5" fill="#1e1c19" />
+              <text x="373" y="22.5" text-anchor="middle" fill="#ffffff" font-size="8.2" font-weight="800" font-family="Segoe UI, sans-serif">Completed</text>
+
+              <!-- Cancel Path -->
+              <line x1="44" y1="31" x2="44" y2="51" stroke="#7a5a2f" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#fArrowBrown)" />
+              <text x="48" y="44" fill="#7a5a2f" font-size="6.1" font-weight="700" font-family="Segoe UI, sans-serif">Cancel</text>
+              <rect x="6" y="53" width="76" height="21" rx="5" fill="#ffffff" stroke="#cfc1ab" stroke-width="1.1" />
+              <text x="44" y="66.5" text-anchor="middle" fill="#4f483f" font-size="7.6" font-weight="700" font-family="Segoe UI, sans-serif">Cancelled</text>
+
+              <!-- Missed Recovery Branch -->
+              <line x1="138" y1="31" x2="138" y2="51" stroke="#7a5a2f" stroke-width="1.3" marker-end="url(#fArrowBrown)" />
+              <text x="115" y="44" text-anchor="middle" fill="#7a5a2f" font-size="6.1" font-weight="700" font-family="Segoe UI, sans-serif">No-show</text>
+              <rect x="102" y="53" width="90" height="21" rx="5" fill="#f7f2ea" stroke="#7a5a2f" stroke-width="1.2" />
+              <text x="147" y="66.5" text-anchor="middle" fill="#7a5a2f" font-size="7.5" font-weight="800" font-family="Segoe UI, sans-serif">Missed (Grace)</text>
+
+              <!-- Missed -> Reinstated -->
+              <line x1="192" y1="63.5" x2="220" y2="63.5" stroke="#111111" stroke-width="1.3" marker-end="url(#fArrow)" />
+              <text x="206" y="59" text-anchor="middle" fill="#111111" font-size="5.9" font-weight="700" font-family="Segoe UI, sans-serif">Recover</text>
+              <rect x="222" y="53" width="88" height="21" rx="5" fill="#d6c3a5" stroke="#111111" stroke-width="1.1" />
+              <text x="266" y="66.5" text-anchor="middle" fill="#111111" font-size="7.5" font-weight="800" font-family="Segoe UI, sans-serif">Reinstated</text>
+
+              <!-- Reinstated priority arrow back toward Called -->
+              <path d="M 266 53 L 266 42 L 166 42 L 166 33" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#fArrow)" />
+              <text x="218" y="39.5" text-anchor="middle" fill="#111111" font-size="6.2" font-weight="700" font-family="Segoe UI, sans-serif">Priority Re-entry</text>
+
+              <!-- Missed -> Expired directly underneath Reinstated -->
+              <path d="M 147 74 L 147 87 L 385 87 L 385 76" fill="none" stroke="#7a5a2f" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#fArrowBrown)" />
+              <rect x="220" y="81" width="92" height="11" rx="2" fill="#ffffff" />
+              <text x="266" y="89" text-anchor="middle" fill="#7a5a2f" font-size="6.2" font-weight="700" font-family="Segoe UI, sans-serif">Grace Timeout / Limit Reached</text>
+
+              <rect x="340" y="53" width="88" height="21" rx="5" fill="#ffffff" stroke="#111111" stroke-width="1.1" stroke-dasharray="3 2" />
+              <text x="384" y="66.5" text-anchor="middle" fill="#4f483f" font-size="7.5" font-weight="700" font-family="Segoe UI, sans-serif">Expired</text>
+            </svg>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">10</span>
+                <h2 class="section-title">Scope &amp; Prototype Boundaries</h2>
+              </div>
+              <span class="section-badge">Academic Honesty</span>
+            </div>
+            <div class="scope-grid">
+              <div class="scope-box current">
+                <div class="scope-subhead">Completed Prototype Artifacts</div>
+                <ul>
+                  <li>Requirements (<code>FR01–10</code>, <code>NFR01–07</code>) &amp; 4-tier architecture specs.</li>
+                  <li>Mermaid Use Case, 3NF ERD, &amp; Workflow diagrams.</li>
+                  <li>6-screen interactive UI prototype using sample data.</li>
+                </ul>
+              </div>
+              <div class="scope-box excluded">
+                <div class="scope-subhead">Not Yet Built / Out of Scope</div>
+                <ul>
+                  <li><strong>ML Model Untrained:</strong> No empirical accuracy claimed yet.</li>
+                  <li><strong>No Real University Integration:</strong> No live SIS, ERP, or SSO/Azure AD.</li>
+                  <li>Physical kiosks, thermal printers &amp; paid SMS excluded.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel panel-dark grow">
+            <div class="section-head">
+              <div class="section-title-wrap">
+                <span class="section-num">11</span>
+                <h2 class="section-title">Expected Outcomes &amp; Evaluation</h2>
+              </div>
+              <span class="section-badge">Target Deliverables</span>
+            </div>
+            <div class="outcomes-grid">
+              <div class="outcome-item">
+                <span class="outcome-kpi">Full-Stack Build</span>
+                <p>Validated multi-tier prototype demonstrating ACID-safe concurrent counter calls, Socket.IO broadcasts, and RBAC separation.</p>
+              </div>
+              <div class="outcome-item">
+                <span class="outcome-kpi">ML Benchmark</span>
+                <p>Trained Scikit-learn regressor evaluated on simulated queue datasets via <strong>MAE</strong>, <strong>RMSE</strong>, and <strong>R²</strong> against the rolling-average baseline.</p>
+              </div>
+              <div class="outcome-item">
+                <span class="outcome-kpi">UX &amp; Fairness</span>
+                <p>Reduced physical waiting congestion, transparent wait expectations, bounded missed-token recovery, and WCAG 2.1 AA compliance checks.</p>
+              </div>
+              <div class="outcome-item">
+                <span class="outcome-kpi">Data Insights</span>
+                <p>Exportable historical wait/service logs equipping student service supervisors to identify peak bottlenecks and plan counter staffing.</p>
+              </div>
+            </div>
+          </section>
+
+        </section>
+
+      </div>
+
+      <!-- ================================================================
+           FOOTER WITH GITHUB REPOSITORY LINK
+           ================================================================ -->
+      <footer class="poster-footer">
+        <div class="footer-left">
+          <strong>QueueLess Prototype</strong>
+          <span>•</span>
+          <span>Level 6 Computing Final Year Project</span>
+          <span>•</span>
+          <span>All waiting-time values shown in prototype demos are simulated heuristic estimates</span>
+        </div>
+
+        <a
+          class="github-link-box"
+          href="https://github.com/muhammadrehana0-wq/QueueLess-Intelligent-Queue-Management-System"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="#d6c3a5" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
+          </svg>
+          <span class="github-label">Repository:</span>
+          <span class="github-url">https://github.com/muhammadrehana0-wq/QueueLess-Intelligent-Queue-Management-System</span>
+        </a>
+      </footer>
+
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const sheet = document.getElementById("posterSheet");
+      const toggleBtn = document.getElementById("toggleFitBtn");
+      const printBtn = document.getElementById("printPosterBtn");
+      let isFitMode = true;
+
+      function updateZoom() {
+        if (!isFitMode) {
+          sheet.classList.remove("fit-screen");
+          sheet.style.removeProperty("--poster-zoom");
+          toggleBtn.textContent = "Fit to Window";
+          return;
+        }
+        sheet.classList.add("fit-screen");
+        const availableW = Math.max(320, window.innerWidth - 48);
+        const sheetPxW = sheet.offsetWidth || 1587;
+        const scale = Math.min(1, availableW / sheetPxW);
+        sheet.style.setProperty("--poster-zoom", scale.toFixed(4));
+        toggleBtn.textContent = "Actual A3 Size (100%)";
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        isFitMode = !isFitMode;
+        updateZoom();
+      });
+
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+
+      window.addEventListener("resize", updateZoom);
+      updateZoom();
+    })();
+  </script>
+</body>
+</html>

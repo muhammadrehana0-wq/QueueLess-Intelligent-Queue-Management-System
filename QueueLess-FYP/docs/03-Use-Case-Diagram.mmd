@@ -1,0 +1,42 @@
+flowchart LR
+    %% QueueLess - Proposed Use Case Diagram (Phase 2 Design - Not Yet Implemented)
+
+    Student[["Actor: Student"]]
+    Admin[["Actor: Admin / Staff"]]
+
+    subgraph System["QueueLess System (Proposed Design)"]
+        UC1(["Register"])
+        UC2(["Login"])
+        UC3(["Select Department"])
+        UC4(["Generate Token"])
+        UC5(["Track Queue"])
+        UC6(["View Estimated Waiting Time"])
+        UC7(["Receive Notification"])
+        UC8(["Recover Missed Token"])
+        UC9(["View Queue"])
+        UC10(["Call Next Token"])
+        UC11(["Update Token Status"])
+        UC12(["Manage Departments"])
+        UC13(["View Statistics"])
+    end
+
+    Student --- UC1
+    Student --- UC2
+    Student --- UC3
+    Student --- UC4
+    Student --- UC5
+    Student --- UC6
+    Student --- UC7
+    Student --- UC8
+
+    UC2 --- Admin
+    UC9 --- Admin
+    UC10 --- Admin
+    UC11 --- Admin
+    UC12 --- Admin
+    UC13 --- Admin
+
+    classDef actorStyle fill:#e8f0fe,stroke:#1a73e8,stroke-width:2px,color:#111111
+    classDef ucStyle fill:#ffffff,stroke:#334155,stroke-width:1.5px,color:#111111
+    class Student,Admin actorStyle
+    class UC1,UC2,UC3,UC4,UC5,UC6,UC7,UC8,UC9,UC10,UC11,UC12,UC13 ucStyle

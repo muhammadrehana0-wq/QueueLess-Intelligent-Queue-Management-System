@@ -1,0 +1,81 @@
+sequenceDiagram
+    %% QueueLess - Proposed End-to-End System Workflow (Not Yet Implemented)
+    autonumber
+
+    actor S as Student
+    participant FE as React.js Frontend
+    participant BE as Express.js API and Socket.IO
+    participant ML as Python Scikit-learn Service
+    participant DB as MySQL Database
+    actor A as Admin / Staff
+
+    Note over S,A: Phase 1 - Student Authentication and Department Discovery
+    S->>FE: Submit login credentials
+    FE->>BE: POST /api/auth/login
+    BE->>DB: Query Users and verify password hash
+    DB-->>BE: Validated student record
+    BE-->>FE: Return signed JWT and student profile
+    FE-->>S: Display authenticated Student Dashboard
+
+    S->>FE: Open Department Selection view
+    FE->>BE: GET /api/departments
+    BE->>DB: Query Departments, active Counters, waiting Tokens
+    DB-->>BE: Live queue counts and active counter count
+    BE->>ML: POST /predict (queue length, active counters, time features)
+    alt ML prediction service available (proposed future model)
+        ML-->>BE: Return predicted waiting time (minutes)
+    else ML service unavailable or cold-start
+        BE->>BE: Compute fallback rolling-average heuristic
+    end
+    BE-->>FE: Return open departments and estimated wait times
+    FE-->>S: Render department list with live wait estimates
+
+    Note over S,A: Phase 2 - Digital Token Generation and Live Queue Tracking
+    S->>FE: Select department and confirm Generate Token
+    FE->>BE: POST /api/tokens
+    BE->>DB: Transaction - verify open dept, no duplicate token, insert Tokens and Queue_History
+    DB-->>BE: Persisted token record (status waiting)
+    BE-->>FE: Return token code, queue position, and estimated wait time
+    FE->>BE: Join Socket.IO room (dept_id and user_id)
+    BE-->>FE: Emit queue:update via Socket.IO
+    FE-->>S: Show live digital token card and real-time queue position
+
+    Note over S,A: Phase 3 - Counter Staff Calling Next Token
+    A->>FE: Click Call Next Token on active counter
+    FE->>BE: POST /api/counters/:id/call-next
+    BE->>DB: Atomic transaction (SELECT FOR UPDATE) - assign next eligible token
+    DB-->>BE: Updated token (status called, counter_id, called_at) and Queue_History log
+    BE->>ML: POST /predict for remaining waiting tokens
+    ML-->>BE: Updated wait-time estimates (or fallback heuristic)
+    BE-->>FE: Broadcast token:called and queue:update via Socket.IO
+    FE-->>S: Display counter alert and real-time notification
+    FE-->>A: Display called student token on counter screen
+
+    Note over S,A: Phase 4 - Service Execution, Missed-Token Recovery, and Completion
+    alt Student attends assigned counter
+        A->>FE: Click Start Service
+        FE->>BE: PATCH /api/tokens/:id/status (serving)
+        BE->>DB: Update Tokens (service_started_at) and insert Queue_History
+        A->>FE: Complete consultation and click Complete
+        FE->>BE: PATCH /api/tokens/:id/status (completed)
+        BE->>DB: Update Tokens (completed_at) and log final wait/service metrics in Queue_History
+        BE-->>FE: Emit queue:update and completion notification via Socket.IO
+        FE-->>S: Show completed status and update personal history
+    else Student does not attend within call window
+        A->>FE: Click Mark Missed
+        FE->>BE: PATCH /api/tokens/:id/status (missed)
+        BE->>DB: Set status missed, grace_expires_at, and log Queue_History
+        BE-->>FE: Emit token:missed and recovery countdown via Socket.IO
+        FE-->>S: Display Missed alert with Recover Token option
+        alt Student requests recovery before grace_expires_at
+            S->>FE: Click Recover Missed Token
+            FE->>BE: POST /api/tokens/:id/recover
+            BE->>DB: Validate recovery_count limit, set status reinstated, log Queue_History
+            BE-->>FE: Emit queue:update with reinstated queue position
+            FE-->>S: Show reinstated token status and updated position
+        else Grace period expires without recovery
+            BE->>DB: Set status expired and record Queue_History event
+            BE-->>FE: Emit token:expired notification via Socket.IO
+            FE-->>S: Display token expired notice
+        end
+    end

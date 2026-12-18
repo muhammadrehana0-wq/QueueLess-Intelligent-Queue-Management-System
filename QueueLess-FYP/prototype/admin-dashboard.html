@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueueLess Prototype — Admin Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="admin-dashboard">
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">QL</span>
+        <span class="brand-text">
+          <span class="brand-title">QueueLess</span>
+          <span class="brand-sub">University Student Services • UI Prototype</span>
+        </span>
+      </a>
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        Menu
+      </button>
+      <nav id="navLinks" class="nav-links" aria-label="Primary prototype navigation">
+        <a class="nav-link" data-nav="login" href="index.html">Login / Register</a>
+        <a class="nav-link" data-nav="student-dashboard" href="student-dashboard.html">Student Dashboard</a>
+        <a class="nav-link" data-nav="departments" href="departments.html">Departments</a>
+        <a class="nav-link" data-nav="token" href="token.html">Digital Token</a>
+        <a class="nav-link" data-nav="live-tracking" href="live-tracking.html">Live Tracking</a>
+        <a class="nav-link" data-nav="admin-dashboard" href="admin-dashboard.html">Admin Dashboard</a>
+      </nav>
+      <span id="navUserPill" class="nav-user-pill">Demo Session</span>
+    </div>
+  </header>
+
+  <div class="prototype-notice">
+    <div class="prototype-notice-inner">
+      <span><span class="demo-tag">Frontend Prototype</span> Simulated counter operations &amp; sample statistics — no live database or university backend connected.</span>
+      <span>Screen 6 of 6 • Admin Dashboard</span>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <div class="page-eyebrow">Service Counter &amp; Supervisor Workspace (Demo)</div>
+        <h1 class="page-title">Admin Dashboard</h1>
+        <p class="page-subtitle">
+          Monitor waiting tokens, call the next eligible token, update token statuses, and inspect sample departmental queue statistics.
+        </p>
+      </div>
+      <div class="btn-row">
+        <label class="form-label" for="adminDeptFilter" style="margin:0;">Filter Department:</label>
+        <select id="adminDeptFilter" class="form-control" style="width:auto;">
+          <option value="ALL">All Departments</option>
+          <option value="FEE">Fee Department</option>
+          <option value="ADM">Admissions</option>
+          <option value="AFF">Student Affairs</option>
+          <option value="ITD">IT Help Desk</option>
+        </select>
+        <button id="callNextTokenBtn" type="button" class="btn btn-primary">Call Next Token</button>
+      </div>
+    </div>
+
+    <div id="adminActionFeedback" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+    <section class="grid-4" style="margin-bottom:1.35rem;" aria-label="Queue KPI summary">
+      <article class="card">
+        <div class="stat-label">Total Waiting Tokens</div>
+        <div id="adminTotalWaiting" class="stat-value">0</div>
+        <div class="stat-note">Waiting &amp; Reinstated tokens</div>
+      </article>
+      <article class="card-dark">
+        <div class="stat-label">Currently Serving Token</div>
+        <div id="adminCurrentlyServing" class="stat-value token-code" style="color:var(--accent-beige);">—</div>
+        <div id="adminServingMeta" class="stat-note">Standby</div>
+      </article>
+      <article class="card">
+        <div class="stat-label">Completed Today (Demo)</div>
+        <div id="adminCompletedCount" class="stat-value">0</div>
+        <div class="stat-note">Sample session counter</div>
+      </article>
+      <article class="card">
+        <div class="stat-label">Recovered Tokens (Demo)</div>
+        <div id="adminRecoveredCount" class="stat-value">0</div>
+        <div class="stat-note">Missed-token reinstatements</div>
+      </article>
+    </section>
+
+    <section class="card-beige" style="margin-bottom:1.35rem;" aria-labelledby="activeControlHeading">
+      <div class="card-header">
+        <h2 id="activeControlHeading" class="card-title">Active Counter Status Controls</h2>
+        <span class="stat-note">Quick updates for the currently serving/called token</span>
+      </div>
+      <div id="activeTokenControls" class="btn-row"></div>
+    </section>
+
+    <div class="split-layout">
+      <section class="card" aria-labelledby="liveQueueHeading">
+        <div class="card-header">
+          <h2 id="liveQueueHeading" class="card-title">Live Queue &amp; Update Token Status</h2>
+          <span class="badge badge-waiting">Sample Queue Data</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Department</th>
+                <th>Student</th>
+                <th>Counter</th>
+                <th>Status</th>
+                <th>Update Token Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminQueueTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="statsHeading">
+        <div class="card-header">
+          <h2 id="statsHeading" class="card-title">Queue Statistics (Sample Data)</h2>
+          <span class="badge badge-estimate">Demonstration Metrics</span>
+        </div>
+        <p style="margin:0 0 1rem;color:var(--text-muted);font-size:0.86rem;">
+          Simulated departmental throughput and demonstration wait estimates across the four student service hubs.
+        </p>
+        <div id="adminStatsBars" class="bar-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>QueueLess – Level 6 Computing FYP Initial Visual Prototype (Frontend Demo Only)</span>
+      <button id="resetDemoBtn" type="button" class="btn btn-sm btn-outline-light">Reset Demo Data</button>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

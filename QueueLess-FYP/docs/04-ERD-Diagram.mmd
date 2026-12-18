@@ -1,0 +1,75 @@
+erDiagram
+    %% QueueLess - Proposed Entity-Relationship Diagram for MySQL (Not Yet Implemented)
+
+    Users {
+        INT user_id PK "Auto-increment primary key"
+        VARCHAR full_name "User full name"
+        VARCHAR university_id UK "Unique student or staff identifier"
+        VARCHAR email UK "Unique institutional email address"
+        VARCHAR password_hash "Salted bcrypt or Argon2 password hash"
+        ENUM role "student | staff | admin"
+        BOOLEAN is_active "Account active status flag"
+        DATETIME created_at "UTC account registration timestamp"
+    }
+
+    Departments {
+        INT department_id PK "Auto-increment primary key"
+        VARCHAR code UK "Short department prefix e.g. REG or FIN"
+        VARCHAR name UK "Unique department display name"
+        TEXT description "Summary of student services offered"
+        ENUM operational_status "open | paused | closed"
+        INT grace_period_minutes "Configured missed-token recovery window"
+        INT max_recovery_attempts "Maximum reinstatements allowed per token"
+        DATETIME created_at "UTC creation timestamp"
+    }
+
+    Counters {
+        INT counter_id PK "Auto-increment primary key"
+        INT department_id FK "References Departments.department_id"
+        INT assigned_staff_id FK "Nullable FK to Users.user_id"
+        VARCHAR counter_number "Service desk identifier e.g. Counter 1"
+        ENUM counter_status "active | inactive | break"
+        DATETIME updated_at "Last counter status update UTC"
+    }
+
+    Tokens {
+        INT token_id PK "Auto-increment primary key"
+        VARCHAR token_code "Formatted ticket code e.g. FIN-014"
+        INT user_id FK "References Users.user_id for student"
+        INT department_id FK "References Departments.department_id"
+        INT counter_id FK "Nullable FK to Counters.counter_id when called"
+        ENUM status "waiting | called | serving | missed | reinstated | completed | cancelled | expired"
+        INT queue_position "Current logical queue rank"
+        DECIMAL predicted_wait_mins "Latest ML or fallback waiting-time estimate"
+        INT recovery_count "Count of completed missed-token recoveries"
+        DATETIME grace_expires_at "Nullable deadline for missed-token recovery"
+        DATETIME issued_at "UTC token issuance timestamp"
+        DATETIME called_at "Nullable UTC token call timestamp"
+        DATETIME service_started_at "Nullable UTC service start timestamp"
+        DATETIME completed_at "Nullable UTC service completion timestamp"
+    }
+
+    Queue_History {
+        INT history_id PK "Auto-increment primary key"
+        INT token_id FK "References Tokens.token_id"
+        INT department_id FK "References Departments.department_id"
+        INT counter_id FK "Nullable FK to Counters.counter_id"
+        INT actor_user_id FK "Nullable FK to Users.user_id"
+        ENUM event_type "issued | called | serving | missed | reinstated | completed | cancelled | expired"
+        INT actual_wait_mins "Observed wait duration at service start"
+        INT service_duration_mins "Observed consultation duration at completion"
+        DECIMAL predicted_wait_mins_snapshot "Predicted wait stored for accuracy audit"
+        INT queue_length_snapshot "Waiting queue count at event timestamp"
+        INT active_counters_snapshot "Active counters count at event timestamp"
+        DATETIME recorded_at "UTC immutable event log timestamp"
+    }
+
+    Users ||--o{ Tokens : "requests"
+    Users |o--o{ Counters : "operates"
+    Departments ||--o{ Counters : "contains"
+    Departments ||--o{ Tokens : "issues"
+    Counters |o--o{ Tokens : "calls_and_serves"
+    Tokens ||--o{ Queue_History : "audits"
+    Departments ||--o{ Queue_History : "archives"
+    Users |o--o{ Queue_History : "triggers"
+    Counters |o--o{ Queue_History : "participates_in"

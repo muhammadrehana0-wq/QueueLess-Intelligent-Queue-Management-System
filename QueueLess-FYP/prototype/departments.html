@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueueLess Prototype — Department Selection</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="departments">
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">QL</span>
+        <span class="brand-text">
+          <span class="brand-title">QueueLess</span>
+          <span class="brand-sub">University Student Services • UI Prototype</span>
+        </span>
+      </a>
+      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">
+        Menu
+      </button>
+      <nav id="navLinks" class="nav-links" aria-label="Primary prototype navigation">
+        <a class="nav-link" data-nav="login" href="index.html">Login / Register</a>
+        <a class="nav-link" data-nav="student-dashboard" href="student-dashboard.html">Student Dashboard</a>
+        <a class="nav-link" data-nav="departments" href="departments.html">Departments</a>
+        <a class="nav-link" data-nav="token" href="token.html">Digital Token</a>
+        <a class="nav-link" data-nav="live-tracking" href="live-tracking.html">Live Tracking</a>
+        <a class="nav-link" data-nav="admin-dashboard" href="admin-dashboard.html">Admin Dashboard</a>
+      </nav>
+      <span id="navUserPill" class="nav-user-pill">Demo Session</span>
+    </div>
+  </header>
+
+  <div class="prototype-notice">
+    <div class="prototype-notice-inner">
+      <span><span class="demo-tag">Frontend Prototype</span> Waiting times are simulated demonstration estimates — no trained ML model is active.</span>
+      <span>Screen 3 of 6 • Department Selection</span>
+    </div>
+  </div>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <div class="page-eyebrow">Service Directory</div>
+        <h1 class="page-title">Select a University Service Department</h1>
+        <p class="page-subtitle">
+          Choose a department below to generate a demonstration digital token. Queue counts and estimated waiting times reflect simulated sample data.
+        </p>
+      </div>
+      <a class="btn btn-outline" href="student-dashboard.html">Back to Dashboard</a>
+    </div>
+
+    <div id="deptSelectionFeedback" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+    <section id="departmentsGrid" class="grid-2" aria-label="University service departments"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>QueueLess – Level 6 Computing FYP Initial Visual Prototype (Frontend Demo Only)</span>
+      <button id="resetDemoBtn" type="button" class="btn btn-sm btn-outline-light">Reset Demo Data</button>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

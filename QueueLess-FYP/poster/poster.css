@@ -1,0 +1,920 @@
+/* ==========================================================================
+   QueueLess Academic Project Poster — A3 Landscape Print & Screen Stylesheet
+   ISO A3 Landscape Dimensions: 420mm x 297mm
+   Theme: Professional Black, Beige & White Academic Editorial Palette
+   ========================================================================== */
+
+:root {
+  --ink-black: #111111;
+  --ink-charcoal: #1e1c19;
+  --ink-soft: #2c2823;
+  --ink-body: #1c1917;
+  --ink-muted: #4f483f;
+
+  --paper-cream: #f7f2ea;
+  --beige-sand: #ebe2d3;
+  --beige-light: #f2ece1;
+  --beige-accent: #d6c3a5;
+  --beige-strong: #c2aa84;
+  --bronze-dark: #7a5a2f;
+
+  --white: #ffffff;
+  --border-warm: #cfc1ab;
+  --border-dark: #332e28;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: "Consolas", "SFMono-Regular", ui-monospace, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@page {
+  size: A3 landscape;
+  margin: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-body);
+  background-color: #201e1b;
+  line-height: 1.35;
+}
+
+/* Screen-Only Preview Toolbar & Workspace Framing */
+.screen-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--ink-black);
+  color: var(--paper-cream);
+  border-bottom: 2px solid var(--beige-accent);
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.toolbar-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toolbar-badge {
+  background-color: var(--beige-accent);
+  color: var(--ink-black);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-btn {
+  appearance: none;
+  border: 1px solid var(--beige-accent);
+  background-color: transparent;
+  color: var(--paper-cream);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.toolbar-btn:hover {
+  background-color: var(--ink-charcoal);
+}
+
+.toolbar-btn.primary {
+  background-color: var(--beige-accent);
+  color: var(--ink-black);
+}
+
+.toolbar-btn.primary:hover {
+  background-color: var(--beige-strong);
+}
+
+.poster-viewport {
+  padding: 18px 20px 28px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: auto;
+}
+
+/* Core A3 Landscape Poster Sheet */
+.poster-sheet {
+  width: 420mm;
+  height: 297mm;
+  padding: 6.5mm 7mm;
+  background-color: var(--paper-cream);
+  color: var(--ink-body);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.52);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 3mm;
+  overflow: hidden;
+  position: relative;
+}
+
+.poster-sheet.fit-screen {
+  zoom: var(--poster-zoom, 1);
+}
+
+/* ==========================================================================
+   1. Poster Masthead Header
+   ========================================================================== */
+.poster-header {
+  background-color: var(--ink-black);
+  color: var(--white);
+  border-radius: 3mm;
+  padding: 4.2mm 5.5mm;
+  border-bottom: 1.2mm solid var(--beige-accent);
+  display: grid;
+  grid-template-columns: 1fr 104mm;
+  gap: 5.5mm;
+  align-items: center;
+}
+
+.header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+}
+
+.header-tags {
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
+  flex-wrap: wrap;
+}
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6mm;
+  background-color: var(--beige-accent);
+  color: var(--ink-black);
+  font-weight: 800;
+  font-size: 7.5pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.8mm 2.4mm;
+  border-radius: 1.2mm;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--ink-charcoal);
+  color: var(--beige-accent);
+  border: 0.35mm solid var(--beige-accent);
+  font-weight: 700;
+  font-size: 7.2pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.75mm 2.3mm;
+  border-radius: 1.2mm;
+}
+
+.poster-title {
+  margin: 0;
+  font-size: 18.8pt;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--white);
+}
+
+.poster-subtitle {
+  margin: 0;
+  font-size: 9pt;
+  color: var(--beige-accent);
+  font-weight: 400;
+  line-height: 1.28;
+}
+
+.header-meta-card {
+  background-color: var(--ink-charcoal);
+  border: 0.4mm solid var(--border-dark);
+  border-left: 1.1mm solid var(--beige-accent);
+  border-radius: 2mm;
+  padding: 2.8mm 3.4mm;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35mm;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2.5mm;
+  border-bottom: 0.2mm dashed rgba(214, 195, 165, 0.26);
+  padding-bottom: 0.9mm;
+  font-size: 7.8pt;
+}
+
+.meta-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.meta-label {
+  color: var(--beige-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 6.9pt;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.meta-value {
+  color: var(--white);
+  font-weight: 500;
+  text-align: right;
+}
+
+.meta-placeholder {
+  color: var(--paper-cream);
+  background-color: rgba(214, 195, 165, 0.14);
+  border: 0.25mm dashed var(--beige-accent);
+  padding: 0.2mm 1.8mm;
+  border-radius: 1mm;
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+}
+
+/* ==========================================================================
+   2. Prototype Status Banner
+   ========================================================================== */
+.prototype-strip {
+  background-color: var(--beige-sand);
+  border: 0.35mm solid var(--beige-strong);
+  border-left: 1.4mm solid var(--ink-black);
+  border-radius: 1.8mm;
+  padding: 1.55mm 3.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+  font-size: 7.7pt;
+  color: var(--ink-black);
+}
+
+.prototype-strip-main {
+  display: flex;
+  align-items: center;
+  gap: 2.2mm;
+}
+
+.strip-pill {
+  background-color: var(--ink-black);
+  color: var(--paper-cream);
+  font-weight: 800;
+  font-size: 6.8pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.65mm 2mm;
+  border-radius: 1mm;
+  white-space: nowrap;
+}
+
+.strip-tag-right {
+  font-weight: 700;
+  color: var(--bronze-dark);
+  white-space: nowrap;
+  font-size: 7.4pt;
+}
+
+/* ==========================================================================
+   3. Three-Column Academic Body Grid
+   ========================================================================== */
+.poster-columns {
+  display: grid;
+  grid-template-columns: 121mm 1fr 122mm;
+  gap: 3.5mm;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.poster-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8mm;
+  min-height: 0;
+}
+
+/* Cards & Section Headings */
+.panel {
+  background-color: var(--white);
+  border: 0.35mm solid var(--border-warm);
+  border-radius: 2.2mm;
+  padding: 2.9mm 3.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.7mm;
+}
+
+.panel.panel-beige {
+  background-color: var(--beige-light);
+  border-color: var(--beige-strong);
+}
+
+.panel.panel-dark {
+  background-color: var(--ink-charcoal);
+  border-color: var(--ink-black);
+  color: var(--paper-cream);
+}
+
+.panel.grow {
+  flex: 1;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+  border-bottom: 0.45mm solid var(--beige-accent);
+  padding-bottom: 1.15mm;
+}
+
+.panel-dark .section-head {
+  border-bottom-color: rgba(214, 195, 165, 0.35);
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.9mm;
+}
+
+.section-num {
+  display: inline-grid;
+  place-items: center;
+  width: 5.2mm;
+  height: 5.2mm;
+  background-color: var(--ink-black);
+  color: var(--beige-accent);
+  font-size: 7.3pt;
+  font-weight: 800;
+  border-radius: 1.1mm;
+  flex-shrink: 0;
+}
+
+.panel-dark .section-num {
+  background-color: var(--beige-accent);
+  color: var(--ink-black);
+}
+
+.section-title {
+  margin: 0;
+  font-size: 9.7pt;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ink-black);
+  text-transform: uppercase;
+}
+
+.panel-dark .section-title {
+  color: var(--white);
+}
+
+.section-badge {
+  font-size: 6.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.45mm 1.6mm;
+  border-radius: 0.9mm;
+  background-color: var(--beige-sand);
+  color: var(--bronze-dark);
+  border: 0.25mm solid var(--beige-strong);
+  white-space: nowrap;
+}
+
+.panel-dark .section-badge {
+  background-color: rgba(214, 195, 165, 0.16);
+  color: var(--beige-accent);
+  border-color: rgba(214, 195, 165, 0.45);
+}
+
+/* Typography Utilities */
+p {
+  margin: 0;
+  font-size: 7.9pt;
+  line-height: 1.34;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background-color: var(--beige-light);
+  color: var(--ink-black);
+  padding: 0 0.5mm;
+  border-radius: 0.6mm;
+}
+
+.panel-dark code,
+.dept-pill code {
+  background-color: transparent;
+  padding: 0;
+}
+
+.lead-quote {
+  background-color: var(--beige-sand);
+  border-left: 1.1mm solid var(--ink-black);
+  padding: 1.9mm 2.6mm;
+  border-radius: 0 1.4mm 1.4mm 0;
+  font-size: 7.9pt;
+  line-height: 1.34;
+  color: var(--ink-black);
+}
+
+.aim-box {
+  background-color: var(--ink-black);
+  color: var(--paper-cream);
+  border-left: 1.2mm solid var(--beige-accent);
+  padding: 2.1mm 2.7mm;
+  border-radius: 1.4mm;
+  font-size: 7.9pt;
+  line-height: 1.34;
+}
+
+.aim-box strong {
+  color: var(--beige-accent);
+}
+
+.compact-list {
+  margin: 0;
+  padding-left: 3.8mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15mm;
+}
+
+.compact-list li {
+  font-size: 7.75pt;
+  line-height: 1.31;
+}
+
+.compact-list li::marker {
+  color: var(--bronze-dark);
+  font-weight: 700;
+}
+
+/* Objectives Table / Cards */
+.obj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15mm;
+}
+
+.obj-item {
+  display: grid;
+  grid-template-columns: 12.5mm 1fr;
+  gap: 1.9mm;
+  align-items: start;
+  font-size: 7.55pt;
+  line-height: 1.28;
+  padding-bottom: 1.05mm;
+  border-bottom: 0.25mm solid #ebe3d5;
+}
+
+.obj-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.obj-id {
+  display: inline-block;
+  text-align: center;
+  background-color: var(--ink-charcoal);
+  color: var(--beige-accent);
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  font-weight: 700;
+  padding: 0.45mm 0.8mm;
+  border-radius: 0.9mm;
+}
+
+.inline-note {
+  color: var(--bronze-dark);
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Feature Grid (Center Column) */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2mm;
+}
+
+.feature-card {
+  background-color: var(--paper-cream);
+  border: 0.3mm solid var(--border-warm);
+  border-top: 0.75mm solid var(--ink-black);
+  border-radius: 1.5mm;
+  padding: 1.8mm 2.1mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7mm;
+}
+
+.feature-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1mm;
+  font-size: 7.7pt;
+  font-weight: 800;
+  color: var(--ink-black);
+}
+
+.fr-tag {
+  font-family: var(--font-mono);
+  font-size: 6.2pt;
+  font-weight: 700;
+  background-color: var(--beige-accent);
+  color: var(--ink-black);
+  padding: 0.25mm 1.1mm;
+  border-radius: 0.7mm;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.feature-card p {
+  font-size: 7.25pt;
+  line-height: 1.27;
+  color: var(--ink-muted);
+}
+
+/* System Architecture Diagram Box */
+.arch-figure {
+  background-color: var(--paper-cream);
+  border: 0.35mm solid var(--border-warm);
+  border-radius: 1.8mm;
+  padding: 2.2mm 2.2mm 1.6mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4mm;
+  flex: 1;
+}
+
+.arch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.figure-caption {
+  font-size: 7pt;
+  color: var(--ink-muted);
+  line-height: 1.24;
+  border-top: 0.25mm solid var(--border-warm);
+  padding-top: 1mm;
+}
+
+/* Prototype Screens Inventory */
+.screens-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75mm;
+}
+
+.screen-card {
+  background-color: var(--white);
+  border: 0.3mm solid var(--border-warm);
+  border-left: 0.85mm solid var(--bronze-dark);
+  border-radius: 1.3mm;
+  padding: 1.4mm 1.8mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45mm;
+}
+
+.screen-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35mm;
+}
+
+.screen-name {
+  font-size: 7.35pt;
+  font-weight: 800;
+  color: var(--ink-black);
+  line-height: 1.15;
+}
+
+.screen-file {
+  font-family: var(--font-mono);
+  font-size: 6pt;
+  color: var(--bronze-dark);
+  background-color: var(--beige-light);
+  padding: 0.1mm 1mm;
+  border-radius: 0.6mm;
+  white-space: nowrap;
+}
+
+.screen-desc {
+  font-size: 6.9pt;
+  line-height: 1.23;
+  color: var(--ink-muted);
+}
+
+.dept-pills {
+  display: flex;
+  align-items: center;
+  gap: 1.5mm;
+  flex-wrap: wrap;
+  margin-top: 0.3mm;
+}
+
+.dept-pill {
+  font-size: 6.7pt;
+  font-weight: 700;
+  background-color: var(--ink-charcoal);
+  color: var(--beige-accent);
+  padding: 0.4mm 1.7mm;
+  border-radius: 999px;
+}
+
+.dept-pill code {
+  font-family: var(--font-mono);
+  color: var(--white);
+}
+
+/* Tech Stack Table (Right Column) */
+.stack-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.3pt;
+}
+
+.stack-table th {
+  background-color: var(--ink-black);
+  color: var(--beige-accent);
+  text-align: left;
+  padding: 1.15mm 1.7mm;
+  font-size: 6.8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stack-table td {
+  padding: 1.15mm 1.7mm;
+  border-bottom: 0.25mm solid var(--border-warm);
+  vertical-align: top;
+  line-height: 1.25;
+}
+
+.stack-table tr:nth-child(even) td {
+  background-color: var(--paper-cream);
+}
+
+.stack-table tr:last-child td {
+  border-bottom: none;
+}
+
+.layer-name {
+  font-weight: 800;
+  color: var(--ink-black);
+  white-space: nowrap;
+}
+
+.state-pill {
+  display: inline-block;
+  font-size: 6.1pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.2mm 1.1mm;
+  border-radius: 0.7mm;
+  white-space: nowrap;
+}
+
+.state-built {
+  background-color: var(--ink-black);
+  color: var(--beige-accent);
+}
+
+.state-planned {
+  background-color: var(--beige-sand);
+  color: var(--ink-black);
+  border: 0.25mm solid var(--beige-strong);
+}
+
+.state-untrained {
+  background-color: var(--white);
+  color: var(--bronze-dark);
+  border: 0.3mm dashed var(--bronze-dark);
+}
+
+/* Token State Flow Strip */
+.flow-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Scope & Honesty Grid */
+.scope-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2mm;
+}
+
+.scope-box {
+  border-radius: 1.4mm;
+  padding: 1.65mm 2mm;
+  border: 0.3mm solid var(--border-warm);
+}
+
+.scope-box.current {
+  background-color: var(--paper-cream);
+  border-left: 0.9mm solid var(--ink-black);
+}
+
+.scope-box.excluded {
+  background-color: var(--white);
+  border-left: 0.9mm solid var(--bronze-dark);
+}
+
+.scope-subhead {
+  font-size: 7.2pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-black);
+  margin-bottom: 0.7mm;
+}
+
+.scope-box ul {
+  margin: 0;
+  padding-left: 3.3mm;
+}
+
+.scope-box li {
+  font-size: 7pt;
+  line-height: 1.24;
+  margin-bottom: 0.45mm;
+}
+
+/* Expected Outcomes */
+.outcomes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25mm;
+}
+
+.outcome-item {
+  display: grid;
+  grid-template-columns: 18mm 1fr;
+  gap: 2mm;
+  align-items: start;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 0.25mm solid rgba(214, 195, 165, 0.25);
+  border-radius: 1.3mm;
+  padding: 1.35mm 1.8mm;
+}
+
+.outcome-kpi {
+  font-size: 6.8pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-black);
+  background-color: var(--beige-accent);
+  padding: 0.5mm 1mm;
+  border-radius: 0.8mm;
+  text-align: center;
+}
+
+.outcome-item p {
+  font-size: 7.35pt;
+  line-height: 1.27;
+  color: var(--paper-cream);
+}
+
+/* ==========================================================================
+   4. Poster Footer Bar
+   ========================================================================== */
+.poster-footer {
+  background-color: var(--ink-black);
+  color: var(--paper-cream);
+  border-top: 0.8mm solid var(--beige-accent);
+  border-radius: 2.2mm;
+  padding: 2.1mm 4.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5mm;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  font-size: 7.5pt;
+  color: var(--beige-accent);
+}
+
+.footer-left strong {
+  color: var(--white);
+}
+
+.github-link-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 2mm;
+  background-color: var(--ink-charcoal);
+  border: 0.35mm solid var(--beige-accent);
+  border-radius: 1.4mm;
+  padding: 1.1mm 2.8mm;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 7.5pt;
+}
+
+.github-link-box:hover {
+  background-color: #2c2823;
+}
+
+.github-label {
+  color: var(--beige-accent);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 6.7pt;
+  letter-spacing: 0.04em;
+}
+
+.github-url {
+  font-family: var(--font-mono);
+  font-size: 7.3pt;
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--beige-accent);
+}
+
+/* ==========================================================================
+   5. Print Rules (Exact A3 Landscape Output)
+   ========================================================================== */
+@media print {
+  html,
+  body {
+    width: 420mm;
+    height: 297mm;
+    background-color: var(--paper-cream) !important;
+    overflow: hidden;
+  }
+
+  .no-print,
+  .screen-toolbar {
+    display: none !important;
+  }
+
+  .poster-viewport {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .poster-sheet,
+  .poster-sheet.fit-screen {
+    width: 420mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    zoom: 1 !important;
+    transform: none !important;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}
